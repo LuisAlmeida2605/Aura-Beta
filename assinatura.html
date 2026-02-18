@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Assinar Prime 🌟</title>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --gold: #ffd700; --accent: #89cff0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 20px; text-align: center; }
+        
+        .prime-card { 
+            background: linear-gradient(145deg, #1e293b, #0f172a); 
+            border: 2px solid var(--gold); 
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); 
+            max-width: 450px; 
+            margin: 20px auto; 
+        }
+
+        .price { font-size: 32px; font-weight: bold; color: var(--gold); margin: 15px 0; }
+        
+        .benefits { text-align: left; margin: 20px 0; list-style: none; }
+        .benefits li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+
+        .pix-area { 
+            background: rgba(255, 255, 255, 0.05); 
+            padding: 15px; 
+            border-radius: 12px; 
+            border: 1px dashed var(--gold); 
+            margin-top: 20px; 
+        }
+
+        .pix-code { 
+            font-size: 10px; 
+            word-break: break-all; 
+            color: #94a3b8; 
+            background: #000; 
+            padding: 10px; 
+            border-radius: 8px; 
+            margin: 10px 0; 
+            display: block;
+        }
+
+        .btn-gold { 
+            background: var(--gold); 
+            color: #000; 
+            border: none; 
+            padding: 15px; 
+            width: 100%; 
+            border-radius: 12px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 10px; 
+        }
+
+        /* AJUSTE DO DISCORD */
+        .nav-item {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .discord-btn {
+            background-color: #5865F2;
+            width: 50px; /* Tamanho fixo para não explodir */
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-btn:hover {
+            border-radius: 12px;
+            background-color: #4752c4;
+            transform: scale(1.1);
+        }
+
+        .discord-btn img {
+            width: 30px;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav-text {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+        
+        .back-link { display: block; margin-top: 15px; color: var(--accent); text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="prime-card">
+        <h1 style="color: var(--gold)">Aura Prime 🌟</h1>
+        <p style="color: #94a3b8;">Sua experiência em outro nível</p>
+        
+        <div class="price">R$ 4,90 <span style="font-size: 14px; color: white;">/mês</span></div>
+
+        <ul class="benefits">
+            <li>✨ Borda Dourada em todos os seus posts</li>
+            <li>🌟 Símbolo de Estrela exclusivo no nome</li>
+            <li>💬 Comentários com destaque dourado</li>
+            <li>🖼️ Foto de perfil com borda VIP em todo o app</li>
+        </ul>
+
+        <div class="pix-area">
+            <p style="font-size: 14px; font-weight: bold;">Pagamento via PIX</p>
+            <span class="pix-code" id="pixCod">00020126480014br.gov.bcb.pix0111049938005330211Prime 30mes52040000530398654044.905802BR5923GILCELMA REIS DOS ANJOS6012SIMOES FILHO62580520SAN2026021802030686250300017br.gov.bcb.brcode01051.0.0630473D0</span>
+            <button class="btn-gold" onclick="copiarPix()">Copiar Código Pix 📋</button>
+        </div>
+
+        <div class="nav-item">
+            <div onclick="window.open('https://discord.gg/f93XumN3fp', '_blank')" class="discord-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/3670/3670157.png" alt="Discord">
+            </div>
+            <span class="nav-text">Enviar Comprovante Discord</span>
+        </div>
+
+        <a href="index.html" class="back-link">⬅ Voltar para a Aura</a>
+    </div>
+
+    <script>
+        function copiarPix() {
+            const code = document.getElementById('pixCod').innerText;
+            navigator.clipboard.writeText(code);
+            alert("Código Pix copiado! Pague no seu banco para ativar o Prime.");
+        }
+    </script>
+</body>
+</html>
